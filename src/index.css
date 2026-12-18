@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-brand-cream text-brand-ink font-sans antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+@layer utilities {
+  .btn-chunky {
+    @apply inline-flex items-center justify-center gap-2 rounded-chunky font-extrabold text-lg px-6 py-3.5 transition-all duration-150 active:translate-y-[3px] min-h-[52px] select-none;
+  }
+  .btn-red {
+    @apply btn-chunky bg-brand-red text-white shadow-pop hover:bg-brand-redDark;
+  }
+  .btn-yellow {
+    @apply btn-chunky bg-brand-yellow text-brand-ink shadow-pop hover:brightness-105;
+  }
+  .btn-outline {
+    @apply btn-chunky border-3 border-brand-ink/20 bg-white text-brand-ink hover:border-brand-ink/50;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card;
+  }
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid currentColor;
+  animation: pulseRing 1.2s ease-out infinite;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in {
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
